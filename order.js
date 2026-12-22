@@ -75,6 +75,7 @@
       if (nextBtn) nextBtn.style.display = 'inline-block';
       if (confirmBtn) confirmBtn.style.display = 'none';
     } else if (stepNum === 3) {
+
       if (prevBtn) prevBtn.style.display = 'none';
       if (nextBtn) nextBtn.style.display = 'none';
       if (confirmBtn) confirmBtn.style.display = 'inline-block';
@@ -83,6 +84,7 @@
   }
 
   function populateReview() {
+          console.log("In Preview "+  document.getElementById('review-name').textContent +" "+ document.getElementById('review-date').textContent + " for "+ document.getElementById('review-occasion').textContent )
     document.getElementById('review-name').textContent =
       document.getElementById('customer-name').value.trim() || 'Not provided';
     document.getElementById('review-occasion').textContent =
@@ -155,7 +157,7 @@ ${designDescription}
 Allergy Notes: ${allergyNotes}
 
 Thank you!`;
-
+ console.log("Message Set on Whatsapp"+ msg)
     return msg;
   }
 
