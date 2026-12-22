@@ -4,6 +4,46 @@
 (() => {
   'use strict';
 
+  // ---------- Smooth Scroll-Up on Page Load ----------
+  // Start at #how-it-works (showing decorative cakes/process),
+  // then smoothly scroll up to #home (top of page).
+  const revealScroll = () => {
+    const howItWorks = document.getElementById('how-it-works');
+    const home = document.getElementById('home');
+    if (howItWorks) {
+      window.scrollTo({ top: howItWorks.offsetTop - 80, behavior: 'auto' });
+      setTimeout(() => {
+        if (home) {
+          window.scrollTo({ top: home.offsetTop, behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 600);
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', revealScroll);
+  } else {
+    revealScroll();
+  }
+
+  // ---------- Smooth Scroll for Anchor Links ----------
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      const target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        window.scrollTo({
+          top: target.offsetTop - 72,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+
   // ---------- Mobile Menu Toggle ----------
   const navToggle = document.getElementById('nav-toggle');
   const navMenu = document.getElementById('nav-menu');
