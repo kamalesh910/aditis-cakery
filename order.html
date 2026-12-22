@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aditi's Cakery — Order Form</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#start-order">Skip to start an order</a>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" aria-label="Aditi's Cakery home">
+        <span class="logo-mark">A</span>
+        <span class="logo-text">Aditi's <span class="logo-accent">Cakery</span></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <span class="hamburger"></span>
+        <span class="hamburger"></span>
+        <span class="hamburger"></span>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html#home" class="nav-link">Home</a></li>
+        <li><a href="index.html#catalogue" class="nav-link">Catalogue</a></li>
+        <li><a href="index.html#how-it-works" class="nav-link">How It Works</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Order Page (Multi-step Form) -->
+  <section class="order-page">
+    <div class="container">
+      <div class="order-header">
+        <h2>Place Your Order</h2>
+        <p class="sub-text">Handcrafted with love for your special occasion</p>
+      </div>
+
+      <!-- Progress Steps -->
+      <div class="progress-wrapper">
+        <div class="progress-steps">
+          <div class="progress-step active">
+            <div class="step-circle">1</div>
+            <span>Customer Details</span>
+          </div>
+          <div class="progress-connector"></div>
+          <div class="progress-step">
+            <div class="step-circle">2</div>
+            <span>Cake Details</span>
+          </div>
+          <div class="progress-connector"></div>
+          <div class="progress-step">
+            <div class="step-circle">3</div>
+            <span>Review</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="order-form-el">
+        <input type="hidden" id="catalog-id" />
+        <input type="hidden" id="cake-weight" />
+
+        <div class="form-step active" id="step-1">
+          <div class="step-header">
+            <h3>Customer Details</h3>
+            <p>We'll need your contact information and occasion details</p>
+          </div>
+
+          <div id="catalog-order-notice" class="order-notice" style="display:none;">
+            <strong>Catalogue Order:</strong> <span id="catalog-item-title"></span> — Weight: <span id="catalog-item-weight"></span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="customer-name">Full Name</label>
+          <input type="text" id="customer-name" required />
+        </div>
+
+            <!-- <div class="form-group">
+              <label class="form-label" for="phone-number">WhatsApp Phone Number</label>
+          <input type="tel" id="phone-number" required />
+        </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email-address">Email Address</label>
+          <input type="email" id="email-address" />
+        </div> -->
+
+            <div class="form-group">
+              <label class="form-label" for="occasion">Occasion</label>
+              <select id="occasion" required>
+                <option value="">Select occasion</option>
+                <option value="birthday">Birthday</option>
+                <option value="anniversary">Anniversary</option>
+                <option value="wedding">Wedding</option>
+                <option value="corporate">Corporate</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="pickup-date">Preferred Pickup Date</label>
+              <input type="date" id="pickup-date" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="pickup-time">Preferred Pickup Time</label>
+              <select id="pickup-time" required>
+                <option value="">Select time</option>
+                <option value="10:00 AM">10:00 AM</option>
+                <option value="02:00 PM">02:00 PM</option>
+                <option value="04:00 PM">04:00 PM</option>
+                <option value="06:00 PM">06:00 PM</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-step" id="step-2">
+          <div class="step-header">
+            <h3>Cake Details</h3>
+            <p>Select size, flavour, and customisation options</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="cake-size">Cake Size</label>
+              <select id="cake-size" required>
+                <option value="">Select size</option>
+                <option value="500g">500g</option>
+                <option value="1kg">1kg</option>
+                <option value="2kg">2kg</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cake-flavour">Cake Flavour</label>
+              <select id="cake-flavour" required>
+                <option value="">Select flavour</option>
+                <option value="Chocolate">Chocolate</option>
+                <option value="Vanilla">Vanilla</option>
+                <option value="Red Velvet">Red Velvet</option>
+                <option value="Carrot Cake">Carrot Cake</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="design-description">How would you like to customise your cake?</label>
+              <textarea id="design-description" rows="3" placeholder="Tell us about your requirements, such as name or message on cake, colour theme, decorations, design changes, special instructions, etc."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="allergy-notes">Allergy Notes (optional)</label>
+              <input type="text" id="allergy-notes" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Review -->
+        <div class="form-step" id="step-3">
+          <div class="step-header">
+            <h3>Review Your Order</h3>
+            <p>Please verify all details before submitting</p>
+          </div>
+
+          <div class="review-summary">
+            <div class="review-row">
+              <span class="review-label">Customer Name</span>
+              <span class="review-value" id="review-name"></span>
+            </div>
+            <div class="review-row">
+              <span class="review-label">Occasion</span>
+              <span class="review-value" id="review-occasion"></span>
+            </div>
+            <div class="review-row">
+              <span class="review-label">Cake Size</span>
+              <span class="review-value" id="review-size"></span>
+            </div>
+            <div class="review-row">
+              <span class="review-label">Cake Flavour</span>
+              <span class="review-value" id="review-flavour"></span>
+            </div>
+            <div class="review-row">
+              <span class="review-label">Pickup Date</span>
+              <span class="review-value" id="review-date"></span>
+            </div>
+            <div class="review-row">
+              <span class="review-label">Pickup Time</span>
+              <span class="review-value" id="review-time"></span>
+            </div>
+            <div class="review-row">
+              <span class="review-label">Customisation</span>
+              <span class="review-value" id="review-design"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step Actions -->
+        <div class="step-actions">
+          <button type="button" class="btn btn-secondary" prev-step>Previous</button>
+          <button type="button" class="btn btn-primary" next-step>Next</button>
+          <button type="button" class="btn btn-primary w-100" id="confirm-order-btn" style="display:none;">Confirm Order</button>
+        </div>
+
+        <!-- Confirmation Modal (Order Summary + WhatsApp Send) -->
+        <div id="confirm-modal" class="confirm-modal" style="display:none;">
+          <div class="confirm-modal-backdrop"></div>
+          <div class="confirm-modal-card">
+            <div class="confirm-modal-header">
+              <h3>Confirm Your Order</h3>
+            </div>
+            <div class="confirm-modal-body">
+              <!-- <p id="confirm-msg-preview" style="white-space:pre-line; font-size:0.9rem; color:var(--color-text-secondary); margin-bottom:20px; background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; padding:16px;"></p> -->
+              <div class="confirm-modal-disclaimer" style="background:var(--color-brand-soft); border:1px solid var(--color-border); border-radius:10px; padding:16px; margin-top:16px;">
+                <p style="margin:0; font-size:0.85rem; color:var(--color-brand-dark);"><strong>Important:</strong> I understand this is an enquiry, not a confirmed order. My order will be confirmed only after design approval and advance payment verification. You can also send a reference image on WhatsApp if you want.</p>
+              </div>
+            </div>
+            <div class="confirm-modal-footer">
+              <button type="button" class="btn btn-secondary" id="cancel-confirm-btn">Cancel</button>
+              <button type="button" class="btn btn-primary w-100" id="send-whatsapp-btn">Send details on WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <script src="order.js"></script>
+</body>
+</html>
