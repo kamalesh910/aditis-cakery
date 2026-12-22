@@ -181,6 +181,8 @@ img {
   top: 0;
   left: 0;
   width: 100%;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
   z-index: 500;
   transition: transform var(--transition), box-shadow var(--transition);
 }
